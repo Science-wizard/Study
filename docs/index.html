@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside Abhinav's 132 Projects — a plain-English field guide</title>
+<meta name="description" content="Every public project by Abhinav-Prabhakar on GitHub, explained in simple language for non-tech readers — with the full tech details (languages, frameworks, tools) for learners.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#/">🧭 Inside Abhinav&rsquo;s Projects</a>
+  <nav class="topnav" aria-label="Site">
+    <a href="#/">All 132 projects</a>
+    <a href="#/start">Start here</a>
+    <a href="#/glossary">Words, explained</a>
+    <a href="https://github.com/Abhinav-Prabhakar" target="_blank" rel="noopener">His GitHub ↗</a>
+  </nav>
+</header>
+
+<!-- ============ HOME VIEW ============ -->
+<main id="homeView">
+  <section class="hero">
+    <p class="eyebrow">An investigation, in plain English</p>
+    <h1>132 projects. One friend.<br>Every single one, explained simply.</h1>
+    <p class="lede">Abhinav-Prabhakar (from Hyderabad, coding on GitHub since 2021) has <strong>132 public
+    repositories</strong> — complete apps, little games, AI experiments, terminal tools and tiny learning
+    exercises. This site opens every one of them up: first in everyday language anyone can follow,
+    then with the full technical details underneath for anyone who wants to learn how they were built.</p>
+    <div class="heroStats" id="heroStats" aria-live="polite"></div>
+    <div class="howToRead">
+      <div class="howCard"><span class="howNum">1</span><div><strong>Start with the plain words.</strong><p>Each project gets a one-line summary and a &ldquo;what you actually do with it&rdquo; section. No jargon.</p></div></div>
+      <div class="howCard"><span class="howNum">2</span><div><strong>Then peek under the hood.</strong><p>The tech panel lists the real languages, frameworks and tools found inside that repo&rsquo;s own files.</p></div></div>
+      <div class="howCard"><span class="howNum">3</span><div><strong>Try the live demo.</strong><p>77 projects link to a working website. We checked every link on 10 Dec 2026 — the status is shown honestly.</p></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="startSection">
+    <div class="sectionHead">
+      <h2>⭐ Start here — the friendliest first looks</h2>
+      <p>New to all this? Open these first. Each one works in your browser and shows off a different kind of project.</p>
+    </div>
+    <div class="startRow" id="startRow"></div>
+  </section>
+
+  <section class="section">
+    <div class="sectionHead">
+      <h2>🔍 Patterns across all 132 — the story of this GitHub</h2>
+      <p>Read 132 projects and a few habits jump out. These are the kinds of projects he builds again and again.</p>
+    </div>
+    <div class="glossary">
+      <div class="glossItem"><dt>🏭 The &ldquo;Definitions&rdquo; factory — 10 sister sites</dt><dd>Anatomy, ECE, HVAC, Legal, Medical, NEC (electrical code), Nursing, Pharmacology, Plumbing and Software — ten sites built from one template: one subject&rsquo;s terms as one-line definitions you can flip through. A classic software lesson: <strong>build the machine once, then feed it different data</strong>.</dd></div>
+      <div class="glossItem"><dt>🚀 A 2026 explosion</dt><dd>90 of the 132 repos were created in 2026 alone; only 27 pre-date 2025. The early years (2021–22) are mostly C# learning exercises — a maths game, a phone book, trackers. From 2025 the centre of gravity shifts to TypeScript websites, AI tools and simulations.</dd></div>
+      <div class="glossItem"><dt>🤖 AI assistants that do chores — 7 MCP projects</dt><dd>Several repos are <em>MCP servers</em>: small helpers that let an AI assistant reach real tools — search a huge book archive, find hackathons, pair a chess engine with an AI, report typing scores — plus a scanner that audits such servers and a library (<code>Gap</code>) for building them.</dd></div>
+      <div class="glossItem"><dt>📚 Books &amp; languages, as websites</dt><dd>Six-volume Bengali and Spanish courses (A1→C2), a Kannada PDF library, a daily-classics reader (<code>Folio</code>), a competitive-programming book rebuilt interactively (<code>AnttiCP</code>) and a whole machine-learning encyclopaedia (<code>MLAtoms</code>) — static sites where the &ldquo;app&rdquo; is mostly well-organised content.</dd></div>
+      <div class="glossItem"><dt>🧰 Terminal tools, shipped like real products</dt><dd>His command-line tools (a vocabulary trainer, a WhatsApp scheduler, a Git helper…) are listed in three different &ldquo;app stores&rdquo; for geeks: <code>homebrew-tap</code> for Mac/Linux, <code>ScoopBucket</code> for Windows, and a fork of Microsoft&rsquo;s <code>winget-pkgs</code>.</dd></div>
+      <div class="glossItem"><dt>🎮 Simulations &amp; twins of the physical world</dt><dd>An AI learns to play DOOM, a café is run by competing AI managers, an oil well and a hydroponic greenhouse (<code>Vera</code>, on a real ESP8266 chip) exist as browser &ldquo;digital twins&rdquo; you can poke — computers pretending to be places, so experiments are safe and free.</dd></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sectionHead">
+      <h2>Browse all 132 projects</h2>
+      <p>Search by anything — try &ldquo;chess&rdquo;, &ldquo;train&rdquo;, &ldquo;habit&rdquo; or &ldquo;Rust&rdquo;. Click any card to open its own full screen.</p>
+    </div>
+
+    <div class="filterBar" role="search">
+      <label class="searchBox">
+        <span aria-hidden="true">🔎</span>
+        <input id="search" type="search" placeholder="Search projects, ideas, or tech — e.g. chess, AI, Python…" aria-label="Search projects">
+      </label>
+      <select id="langFilter" aria-label="Filter by main language"></select>
+      <select id="sortSel" aria-label="Sort projects">
+        <option value="az">Sort: A to Z</option>
+        <option value="new">Sort: Newest first</option>
+        <option value="old">Sort: Oldest first</option>
+        <option value="big">Sort: Biggest projects first</option>
+        <option value="stars">Sort: Most starred</option>
+      </select>
+      <label class="check"><input type="checkbox" id="demoOnly"> Live demo only</label>
+      <label class="check"><input type="checkbox" id="startOnly"> Start-here picks only</label>
+    </div>
+    <div class="catPills" id="catPills" role="group" aria-label="Filter by category"></div>
+    <p class="resultCount" id="resultCount" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="emptyState" hidden>
+      <p class="emptyEmoji">🧭</p>
+      <h3>Nothing matches that search</h3>
+      <p>Try a shorter word, or clear the filters to see all 132 again.</p>
+      <button type="button" id="clearFilters" class="btn primary">Show all 132 projects</button>
+    </div>
+  </section>
+
+  <section class="section" id="glossarySection">
+    <div class="sectionHead">
+      <h2>📖 Words, explained like a friend would</h2>
+      <p>Every technical word used on this site, in one plain sentence each. Bookmark this — project pages link back here.</p>
+    </div>
+    <div class="glossary" id="glossaryGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="sectionHead">
+      <h2>🗂️ The complete A–Z index (proof of coverage)</h2>
+      <p>All 132 repositories, counted and listed. Click any name to open its screen.</p>
+    </div>
+    <details class="azBox">
+      <summary>Show all 132 names</summary>
+      <ol class="azList" id="azList"></ol>
+    </details>
+    <p class="fineprint">His own one-line description for each repo is shown on its project screen, so you can compare
+    what he says it is with what the files inside actually show.</p>
+  </section>
+</main>
+
+<!-- ============ DETAIL VIEW ============ -->
+<main id="detailView" hidden>
+  <p class="backRow"><a class="backLink" href="#/">← Back to all 132 projects</a></p>
+  <article id="detailBody"></article>
+  <nav class="prevNext" id="prevNext" aria-label="Previous and next project"></nav>
+</main>
+
+<footer class="footer">
+  <p><strong>How this site was made:</strong> for every one of the 132 public repositories we read the README (the
+  project&rsquo;s own instruction manual), the full file list, the language breakdown, and key build files such as
+  <code>package.json</code>, <code>pyproject.toml</code> and <code>Cargo.toml</code>. Tech listed on a project page is
+  only claimed when it appears in those files. Live-demo links were checked on 10 December 2026; &ldquo;responded&rdquo;
+  simply means the server answered — a demo can still change later, and a few may need a keyboard or a phone.</p>
+  <p>Built for learning in the <a href="https://github.com/Science-wizard/Study" target="_blank" rel="noopener">Study</a>
+  repository · Source profiles: <a href="https://github.com/Abhinav-Prabhakar" target="_blank" rel="noopener">github.com/Abhinav-Prabhakar</a></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<noscript><p style="padding:1rem;text-align:center">This guide needs JavaScript enabled to show the 132 project screens. The data is in <code>data.js</code>.</p></noscript>
+</body>
+</html>
