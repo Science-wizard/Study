@@ -75,13 +75,15 @@ main{max-width:1160px;margin:0 auto;padding:0 1.3rem 3.5rem;position:relative;z-
 .startRow{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1rem}
 .miniCard{position:relative;display:block;background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .25s,border-color .25s}
 .miniCard:hover{transform:translateY(-4px);border-color:rgba(251,191,36,.55)}
-.miniArt{height:96px;position:relative;overflow:hidden}
-.miniArt svg{width:100%;height:100%;display:block;transition:transform .5s}
+.miniArt{display:block;height:96px;position:relative;overflow:hidden;flex:none}
+.miniArt svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .5s}
 .miniCard:hover .miniArt svg{transform:scale(1.07)}
 .miniArt .emoji{position:absolute;right:.7rem;bottom:.5rem;font-size:1.9rem;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
-.miniBody{padding:.9rem 1.05rem 1.05rem}
-.miniBody h3{margin:0 0 .25rem;font-size:1.02rem;line-height:1.3}
+.miniBody{display:block;padding:.95rem 1.1rem 1.1rem}
+.miniBody h3{margin:0 0 .15rem;font-size:1.05rem;line-height:1.3;letter-spacing:-.01em}
+.miniBody .miniRepo{color:var(--cyan);font-weight:700;font-size:.82rem;margin:0 0 .35rem;letter-spacing:.02em}
 .miniBody p{margin:0;color:var(--muted);font-size:.9rem}
+.miniBody .miniChips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
 
 /* filters */
 .filterBar{position:sticky;top:57px;z-index:15;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;background:rgba(11,15,26,.82);border:1px solid var(--line);border-radius:18px;padding:.75rem;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}

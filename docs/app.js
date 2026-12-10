@@ -129,9 +129,19 @@
   function renderStart() {
     var picks = PROJECTS.filter(function (p) { return p.startHere; });
     $("startRow").innerHTML = picks.map(function (p) {
-      return '<a class="miniCard reveal" href="#/p/' + esc(p.slug) + '"><span class="miniArt">' + art(p, "mini") +
-        '<span class="emoji">' + esc(iconOf(p)) + "</span></span>" +
-        '<span class="miniBody"><h3>' + esc(p.plainTitle) + "</h3><p>" + esc(p.oneLine) + " · " + esc(p.name) + "</p></span></a>";
+      var chips = [p.scale, primaryOf(p)].filter(Boolean);
+      (p.tech || []).forEach(function (t) {
+        var h = techHead(t);
+        if (h && chips.indexOf(h) === -1 && chips.length < 3) chips.push(h);
+      });
+      return '<a class="miniCard reveal" href="#/p/' + esc(p.slug) + '" aria-label="' + esc(p.plainTitle) + " (" + esc(p.name) + ')"><div class="miniArt">' + art(p, "mini") +
+        (demoOk(p) ? '<span class="badge demo">Live demo ✓</span>' : "") +
+        '<span class="emoji">' + esc(iconOf(p)) + "</span></div>" +
+        '<div class="miniBody"><h3>' + esc(p.plainTitle) + "</h3>" +
+        '<p class="miniRepo">' + esc(p.name) + "</p>" +
+        "<p>" + esc(p.oneLine) + "</p>" +
+        '<p class="miniChips">' + chips.map(function (c) { return '<span class="chip">' + esc(c) + "</span>"; }).join("") +
+        '<span class="chip" style="color:var(--cyan);border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.10)">Open screen →</span></p></div></a>';
     }).join("");
     $("startSection").style.display = picks.length ? "" : "none";
     watchReveals($("startRow"));
