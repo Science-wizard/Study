@@ -144,6 +144,25 @@ a.termLink{color:inherit}
 .glossProj:hover{color:#fff;border-color:#818cf8}
 .glossProj.more{color:var(--faint);background:rgba(255,255,255,.05);border-color:var(--line2);cursor:default}
 
+/* project-grouped dictionary (top of home) */
+.dictProject{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:.95rem 1.1rem;margin-bottom:.65rem;backdrop-filter:blur(8px)}
+.dictProject[hidden]{display:none}
+.dictHead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
+.dictTitle{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--ink);min-width:0}
+.dictTitle:hover h3{color:var(--cyan)}
+.dictEmoji{font-size:1.7rem;line-height:1;background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:12px;padding:.35rem .5rem;flex:none}
+.dictTitle h3{margin:0;font-size:1.03rem;line-height:1.25;letter-spacing:-.01em}
+.dictRepo{color:var(--cyan);font-weight:650;font-size:.82rem}
+.btn.mini{font-size:.8rem;padding:.35rem .8rem}
+.dictRows{display:grid;gap:.45rem;margin-top:.65rem}
+.dictRow{display:flex;gap:.9rem;align-items:flex-start}
+.dictLabel{flex:0 0 128px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);padding-top:.3rem}
+.dictChips{flex:1;display:flex;flex-wrap:wrap;gap:.35rem;min-width:0}
+.langChip{color:#dbe4f3;background:rgba(255,255,255,.05);border-color:var(--line2)}
+.termChip{text-decoration:none;color:#c4b5fd;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);cursor:pointer}
+.termChip:hover{color:#fff;border-color:var(--violet)}
+@media (max-width:620px){.dictRow{flex-direction:column;gap:.2rem}.dictLabel{flex:none;padding-top:0}}
+
 /* A-Z */
 .azBox{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.3rem}
 .azBox summary{font-weight:700;cursor:pointer}

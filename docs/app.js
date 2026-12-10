@@ -89,7 +89,7 @@
   function demoOk(p) { return p.homepage && p.homepageStatus === 200; }
   function iconOf(p) { return p.emoji || CAT_ICON[p.category] || "🧭"; }
 
-  var state = { q: "", cat: "All", lang: "All", demoOnly: false, startOnly: false, sort: "az", glossQ: "", glossAll: false };
+  var state = { q: "", cat: "All", lang: "All", demoOnly: false, startOnly: false, sort: "az", glossQ: "", glossAll: false, dictQ: "" };
   var DICT = (window.DICT && window.DICT.length ? window.DICT : null) ||
     GLOSSARY.map(function (g) { return { term: g.term, plain: g.plain, projects: [] }; });
   var $ = function (id) { return document.getElementById(id); };
@@ -264,6 +264,54 @@
     if (btn) btn.hidden = !(!q && !state.glossAll && list.length > CAP);
   }
 
+  /* ---------- project-grouped dictionary (top of home) ---------- */
+  function dictSearchText(p) {
+    return [p.name, p.plainTitle, p.category, p.scale, primaryOf(p), p.oneLine,
+      (p.tech || []).join(" "),
+      (p.concepts || []).map(function (c) { return c.term + " " + c.plain; }).join(" "),
+      (p.desc || "")].join(" ").toLowerCase();
+  }
+  function renderDictionary() {
+    var q = state.dictQ.trim().toLowerCase();
+    var sorted = PROJECTS.slice().sort(function (a, b) { return a.name.toLowerCase().localeCompare(b.name.toLowerCase()); });
+    var shown = 0;
+    var html = sorted.map(function (p) {
+      var hit = !q || dictSearchText(p).indexOf(q) !== -1;
+      if (hit) shown++;
+      var langs = langEntries(p).filter(function (l) { return l.pct >= 1; });
+      if (!langs.length && langEntries(p).length) langs = langEntries(p).slice(0, 1);
+      var langChips = langs.length ? langs.map(function (l) {
+        return '<span class="chip langChip"><span class="dot" style="background:' + (LANG_COLOR[l.name] || "#94a3b8") + '"></span>' +
+          esc(l.name) + " " + l.pct.toFixed(0) + "%</span>";
+      }).join("") : '<span class="chip langChip">Docs / data only — no code language</span>';
+      var techChips = (p.tech || []).map(function (t) {
+        var h = techHead(t);
+        return '<a class="chip termChip" href="#/glossary?q=' + encodeURIComponent(h) + '">' + esc(h) + "</a>";
+      }).join("");
+      var concChips = (p.concepts || []).map(function (c) {
+        return '<a class="chip termChip" href="#/glossary?q=' + encodeURIComponent(c.term) + '">' + esc(c.term) + "</a>";
+      }).join("");
+      return '<article class="dictProject"' + (hit ? "" : " hidden") + '><div class="dictHead">' +
+        '<a class="dictTitle" href="#/p/' + esc(p.slug) + '"><span class="dictEmoji">' + esc(iconOf(p)) + "</span>" +
+        "<span><h3>" + esc(p.plainTitle) + '</h3><span class="dictRepo">' + esc(p.name) + " · " + esc(p.category) + " · " + esc(p.scale) + "</span></span></a>" +
+        (p.homepage ? '<a class="btn mini" href="' + esc(p.homepage) + '" target="_blank" rel="noopener">Live demo ↗</a>' : "") +
+        '</div><div class="dictRows">' +
+        '<div class="dictRow"><span class="dictLabel">Languages</span><span class="dictChips">' + langChips + "</span></div>" +
+        '<div class="dictRow"><span class="dictLabel">Tech used</span><span class="dictChips">' + techChips + "</span></div>" +
+        '<div class="dictRow"><span class="dictLabel">Concepts &amp; words</span><span class="dictChips">' + concChips + "</span></div>" +
+        "</div></article>";
+    }).join("");
+    var listEl = $("dictList");
+    if (listEl) listEl.innerHTML = html || "";
+    var countEl = $("dictCount");
+    if (countEl) {
+      countEl.textContent = "Showing " + shown + " of 132 projects" + (q ? ' matching "' + state.dictQ.trim() + '"' : "") +
+        " · every language, tool and concept from every repo, grouped by project.";
+    }
+    var empty = $("dictEmpty");
+    if (empty) empty.hidden = shown !== 0;
+  }
+
   function renderAZ() {
     var sorted = PROJECTS.slice().sort(function (a, b) { return a.name.toLowerCase().localeCompare(b.name.toLowerCase()); });
     $("azList").innerHTML = sorted.map(function (p) {
@@ -393,6 +441,7 @@
     $("homeView").hidden = false;
     document.title = "Inside Abhinav's 132 Projects — a plain-English field guide";
     if (h === "#/start") setTimeout(function () { $("startSection").scrollIntoView({ behavior: "smooth" }); }, 30);
+    if (h === "#/dictionary") setTimeout(function () { var d = $("dictionarySection"); if (d) d.scrollIntoView({ behavior: "smooth" }); }, 30);
     var gm = h.match(/^#\/glossary(?:\?q=(.*))?$/);
     if (gm) {
       var gq = gm[1] ? decodeURIComponent(gm[1]) : "";
@@ -406,7 +455,7 @@
   }
 
   /* ---------- wire up ---------- */
-  renderStats(); renderMarquee(); renderStart(); renderCatPills(); renderLangOptions(); renderGrid(); renderGlossary(); renderAZ();
+  renderStats(); renderMarquee(); renderStart(); renderCatPills(); renderLangOptions(); renderGrid(); renderGlossary(); renderDictionary(); renderAZ();
   watchReveals(document);
   $("search").addEventListener("input", function (e) { state.q = e.target.value; renderGrid(); });
   $("langFilter").addEventListener("change", function (e) { state.lang = e.target.value; renderGrid(); });
@@ -417,6 +466,8 @@
   if (glossInput) glossInput.addEventListener("input", function (e) {
     state.glossQ = e.target.value; state.glossAll = false; renderGlossary();
   });
+  var dictInput = $("dictSearch");
+  if (dictInput) dictInput.addEventListener("input", function (e) { state.dictQ = e.target.value; renderDictionary(); });
   var glossBtn = $("glossShowAll");
   if (glossBtn) glossBtn.addEventListener("click", function () { state.glossAll = true; renderGlossary(); });
   $("clearFilters").addEventListener("click", function () {
