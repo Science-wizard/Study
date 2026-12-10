@@ -1,4 +1,5 @@
-/* Inside Abhinav's Projects — renders docs/data.js (132 projects). No frameworks, no network calls. */
+/* Inside Abhinav's Projects — renders docs/data.js (132 projects).
+   Decorative per-project artwork is generated from each project's name + category palette. */
 (function () {
   "use strict";
   var PROJECTS = (window.SITE && window.SITE.projects) || [];
@@ -12,12 +13,54 @@
     "Learning & reference sites": "📚", "Data, maps & analysis": "🗺️",
     "Hardware, mobile & desktop": "📱", "Package distribution & profiles": "📦"
   };
+  var CAT_PALETTE = {
+    "Websites & web apps": ["#4f46e5", "#2563eb", "#22d3ee"],
+    "AI & machine learning": ["#7c3aed", "#c026d3", "#f472b6"],
+    "Games & play": ["#d97706", "#e11d48", "#f59e0b"],
+    "CLI & terminal tools": ["#059669", "#0d9488", "#2dd4bf"],
+    "Libraries, APIs & MCP servers": ["#0369a1", "#4f46e5", "#38bdf8"],
+    "Learning & reference sites": ["#ca8a04", "#ea580c", "#fbbf24"],
+    "Data, maps & analysis": ["#0284c7", "#059669", "#22d3ee"],
+    "Hardware, mobile & desktop": ["#db2777", "#7c3aed", "#f472b6"],
+    "Package distribution & profiles": ["#475569", "#0369a1", "#64748b"]
+  };
   var LANG_COLOR = {
-    JavaScript: "#b45309", TypeScript: "#2563eb", HTML: "#e4572e", CSS: "#7c3aed",
-    Python: "#0f766e", "C#": "#6d28d9", Rust: "#92400e", Go: "#0891b2", Swift: "#db2777",
-    Ruby: "#dc2626", Dart: "#0284c7", Sass: "#db2777", "Jupyter Notebook": "#65a30d"
+    JavaScript: "#f59e0b", TypeScript: "#60a5fa", HTML: "#fb923c", CSS: "#a78bfa",
+    Python: "#2dd4bf", "C#": "#c084fc", Rust: "#fb923c", Go: "#22d3ee", Swift: "#f472b6",
+    Ruby: "#f87171", Dart: "#38bdf8", Sass: "#f472b6", "Jupyter Notebook": "#a3e635"
   };
 
+  /* ---------- generative artwork ---------- */
+  var artSeq = 0;
+  function hashStr(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function art(p, variant) {
+    var pal = CAT_PALETTE[p.category] || CAT_PALETTE["Websites & web apps"];
+    var r = rng(hashStr(p.slug + variant));
+    var id = "g" + (artSeq++);
+    var W = variant === "hero" ? 1200 : 600, H = variant === "hero" ? 420 : 240;
+    var circles = "", dots = "", rings = "";
+    for (var i = 0; i < 4; i++) {
+      var cx = Math.round(r() * W), cy = Math.round(r() * H), rad = 60 + Math.round(r() * (variant === "hero" ? 220 : 130));
+      circles += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rad + '" fill="url(#' + id + i + ')"/>';
+    }
+    var defs = "";
+    for (var j = 0; j < 4; j++) {
+      defs += '<radialGradient id="' + id + j + '"><stop offset="0%" stop-color="' + pal[j % pal.length] + '" stop-opacity=".85"/><stop offset="100%" stop-color="' + pal[j % pal.length] + '" stop-opacity="0"/></radialGradient>';
+    }
+    defs += '<linearGradient id="' + id + 'bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b0f1d"/><stop offset="60%" stop-color="' + pal[0] + '" stop-opacity=".55"/><stop offset="100%" stop-color="' + pal[1] + '" stop-opacity=".35"/></linearGradient>';
+    for (var d = 0; d < 26; d++) {
+      dots += '<circle cx="' + Math.round(r() * W) + '" cy="' + Math.round(r() * H) + '" r="' + (1 + Math.round(r() * 2)) + '" fill="#ffffff" opacity="' + (0.15 + r() * 0.5).toFixed(2) + '"/>';
+    }
+    var rx = Math.round(r() * W), ry = Math.round(r() * H);
+    for (var k = 0; k < 3; k++) {
+      rings += '<circle cx="' + rx + '" cy="' + ry + '" r="' + (26 + k * 22) + '" fill="none" stroke="#ffffff" stroke-opacity="' + (0.22 - k * 0.05).toFixed(2) + '" stroke-width="1.4"/>';
+    }
+    return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' + defs +
+      "</defs><rect width=\"" + W + '" height="' + H + '" fill="url(#' + id + 'bg)"/>' + circles + rings + dots + "</svg>";
+  }
+
+  /* ---------- helpers ---------- */
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -44,33 +87,54 @@
   function primaryOf(p) { var l = langEntries(p); return l.length ? l[0].name : (p.primaryLang || ""); }
   function techHead(t) { return String(t).split("—")[0].split(" - ")[0].trim(); }
   function demoOk(p) { return p.homepage && p.homepageStatus === 200; }
+  function iconOf(p) { return p.emoji || CAT_ICON[p.category] || "🧭"; }
 
   var state = { q: "", cat: "All", lang: "All", demoOnly: false, startOnly: false, sort: "az" };
   var $ = function (id) { return document.getElementById(id); };
+
+  var revealIO = null;
+  function watchReveals(scope) {
+    var els = (scope || document).querySelectorAll(".reveal:not(.in)");
+    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+    if (!revealIO) {
+      revealIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); revealIO.unobserve(en.target); } });
+      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+    }
+    els.forEach(function (e) { revealIO.observe(e); });
+  }
 
   /* ---------- home ---------- */
   function renderStats() {
     var demos = PROJECTS.filter(function (p) { return p.homepage; }).length;
     var ok = PROJECTS.filter(demoOk).length;
     var mains = PROJECTS.filter(function (p) { return p.scale === "Major app"; }).length;
-    var cats = {};
-    PROJECTS.forEach(function (p) { cats[p.category] = (cats[p.category] || 0) + 1; });
-    var topCat = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; })[0];
+    var langs = {};
+    PROJECTS.forEach(function (p) { var l = primaryOf(p); if (l) langs[l] = (langs[l] || 0) + 1; });
+    var topLang = Object.keys(langs).sort(function (a, b) { return langs[b] - langs[a]; })[0];
     $("heroStats").innerHTML =
-      '<span class="stat"><b>' + PROJECTS.length + '</b> repositories investigated</span>' +
-      '<span class="stat"><b>' + ok + '</b> of ' + demos + ' live demos responding</span>' +
-      '<span class="stat"><b>' + mains + '</b> major apps among them</span>' +
-      '<span class="stat">Most common kind: <b>' + esc(topCat || "") + '</b> (' + (cats[topCat] || 0) + ')</span>' +
-      '<span class="stat">Coding since <b>2021</b> · based in <b>Hyderabad, India</b></span>';
+      '<div class="statTile"><b>' + PROJECTS.length + '</b><span>repositories investigated, every one opened</span></div>' +
+      '<div class="statTile"><b>' + ok + "/" + demos + '</b><span>live demos responding (checked 10 Dec 2026)</span></div>' +
+      '<div class="statTile"><b>' + mains + '</b><span>major apps among them</span></div>' +
+      '<div class="statTile"><b>' + esc(topLang || "") + "</b><span>his most-used main language (" + (langs[topLang] || 0) + " projects)</span></div>" +
+      '<div class="statTile"><b>2021→</b><span>coding on GitHub since, from Hyderabad</span></div>';
+  }
+
+  function renderMarquee() {
+    var names = PROJECTS.slice().sort(function (a, b) { return b.stars - a.stars || a.name.localeCompare(b.name); }).slice(0, 40);
+    var seq = names.map(function (p) { return esc(p.name) + ' <i>✦</i>'; }).join(" ");
+    $("marqueeTrack").innerHTML = "<span>" + seq + "</span><span>" + seq + "</span>";
   }
 
   function renderStart() {
     var picks = PROJECTS.filter(function (p) { return p.startHere; });
     $("startRow").innerHTML = picks.map(function (p) {
-      return '<a class="miniCard" href="#/p/' + esc(p.slug) + '"><span class="emoji">' + esc(p.emoji || CAT_ICON[p.category] || "🧭") +
-        '</span><span><h3>' + esc(p.plainTitle) + '</h3><p>' + esc(p.oneLine) + '</p></span></a>';
+      return '<a class="miniCard reveal" href="#/p/' + esc(p.slug) + '"><span class="miniArt">' + art(p, "mini") +
+        '<span class="emoji">' + esc(iconOf(p)) + "</span></span>" +
+        '<span class="miniBody"><h3>' + esc(p.plainTitle) + "</h3><p>" + esc(p.oneLine) + " · " + esc(p.name) + "</p></span></a>";
     }).join("");
     $("startSection").style.display = picks.length ? "" : "none";
+    watchReveals($("startRow"));
   }
 
   function renderCatPills() {
@@ -82,8 +146,7 @@
       return '<button type="button" class="pill" data-cat="' + esc(c) + '" aria-pressed="' + (state.cat === c) + '">' +
         esc(c) + " · " + n + "</button>";
     }).join("");
-    var pills = $("catPills").querySelectorAll(".pill");
-    pills.forEach(function (b) {
+    $("catPills").querySelectorAll(".pill").forEach(function (b) {
       b.addEventListener("click", function () { state.cat = b.getAttribute("data-cat"); renderCatPills(); renderGrid(); });
     });
   }
@@ -125,25 +188,27 @@
     return list.sort(by[state.sort] || by.az);
   }
 
-  function card(p) {
+  function card(p, i) {
     var chips = [];
     var pl = primaryOf(p);
     if (pl) chips.push(pl);
-    (p.tech || []).slice(0, 3).forEach(function (t) {
+    (p.tech || []).forEach(function (t) {
       var h = techHead(t);
       if (h && chips.indexOf(h) === -1 && chips.length < 3) chips.push(h);
     });
     var badge = p.startHere ? '<span class="badge">⭐ Start here</span>'
       : (demoOk(p) ? '<span class="badge demo">Live demo ✓</span>' : (p.homepage ? '<span class="badge demo">Demo link</span>' : ""));
-    return '<a class="card" href="#/p/' + esc(p.slug) + '">' +
-      '<span class="cardTop"><span class="cardEmoji">' + esc(p.emoji || CAT_ICON[p.category] || "🧭") + "</span>" + badge + "</span>" +
+    return '<a class="card reveal" style="transition-delay:' + Math.min(i % 12, 11) * 40 + 'ms" href="#/p/' + esc(p.slug) + '">' +
+      '<span class="cardArt">' + art(p, "card") + '<span class="fade"></span>' + badge +
+      '<span class="emoji">' + esc(iconOf(p)) + "</span></span>" +
+      '<span class="cardBody">' +
       "<h3>" + esc(p.plainTitle) + "</h3>" +
-      '<p class="plainTitle">' + esc(p.name) + " · " + esc(p.category) + "</p>" +
+      '<p class="repoLine">' + esc(p.name) + " · " + esc(p.category) + "</p>" +
       '<p class="oneLine">' + esc(p.oneLine) + "</p>" +
       '<span class="chips">' + chips.map(function (c) { return '<span class="chip">' + esc(c) + "</span>"; }).join("") + "</span>" +
       '<span class="cardMeta"><span>' + esc(p.scale) + "</span><span>" + fmtDate(p.created) + "</span>" +
       (p.stars ? '<span class="star">★ ' + p.stars + "</span>" : "") +
-      '<span class="openHint">Open screen →</span></span></a>';
+      '<span class="openHint">Open screen →</span></span></span></a>';
   }
 
   function renderGrid() {
@@ -153,12 +218,14 @@
     $("grid").style.display = list.length ? "" : "none";
     $("resultCount").textContent = "Showing " + list.length + " of " + PROJECTS.length + " projects" +
       (state.q ? ' matching "' + state.q + '"' : "") + ".";
+    watchReveals($("grid"));
   }
 
   function renderGlossary() {
     $("glossaryGrid").innerHTML = GLOSSARY.map(function (g) {
-      return '<div class="glossItem"><dt>' + esc(g.term) + "</dt><dd>" + esc(g.plain) + "</dd></div>";
+      return '<div class="glossItem reveal"><dt>' + esc(g.term) + "</dt><dd>" + esc(g.plain) + "</dd></div>";
     }).join("");
+    watchReveals($("glossaryGrid"));
   }
 
   function renderAZ() {
@@ -175,13 +242,33 @@
     return { prev: sorted[i - 1] || null, next: sorted[i + 1] || null };
   }
 
-  function renderDetail(p) {
-    var langs = langEntries(p).slice(0, 6);
-    var totalTop = langs.reduce(function (s, l) { return s + l.pct; }, 0) || 1;
-    var bar = langs.map(function (l) {
-      return '<span style="width:' + (l.pct / totalTop * 100).toFixed(1) + "%;background:" + (LANG_COLOR[l.name] || "#94a3b8") + '" title="' + esc(l.name) + " " + l.pct.toFixed(0) + '%"></span>';
+  function langDonut(p) {
+    var langs = langEntries(p);
+    if (!langs.length) return "";
+    var top = langs.slice(0, 4);
+    var rest = langs.slice(4).reduce(function (s, l) { return s + l.pct; }, 0);
+    var segs = [];
+    if (rest > 0.5) segs.push({ name: "Everything else", pct: rest, color: "#475569" });
+    top.forEach(function (l) { segs.push({ name: l.name, pct: l.pct, color: LANG_COLOR[l.name] || "#94a3b8" }); });
+    var C = 2 * Math.PI * 42, acc = 0, circles = "";
+    segs.forEach(function (s) {
+      var len = (s.pct / 100) * C;
+      circles += '<circle cx="55" cy="55" r="42" fill="none" stroke="' + s.color + '" stroke-width="17" stroke-dasharray="' +
+        Math.max(len - 2, 0).toFixed(1) + " " + (C - len + 2).toFixed(1) + '" stroke-dashoffset="' + (-acc).toFixed(1) + '"/>';
+      acc += len;
+    });
+    var legend = segs.map(function (s) {
+      return '<li><span class="dot" style="background:' + s.color + '"></span>' + esc(s.name) + " — " + s.pct.toFixed(0) + "%</li>";
     }).join("");
-    var legend = langs.map(function (l) { return esc(l.name) + " " + l.pct.toFixed(0) + "%"; }).join(" · ") || "No language data";
+    return '<div class="langDonutWrap"><svg class="langDonut" width="110" height="110" viewBox="0 0 110 110" role="img" aria-label="Language breakdown: ' +
+      esc(segs.map(function (s) { return s.name + " " + s.pct.toFixed(0) + "%"; }).join(", ")) + '">' +
+      '<circle cx="55" cy="55" r="42" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="17"/>' + circles + "</svg>" +
+      '<ul class="langLegend">' + legend + "</ul></div>";
+  }
+
+  function fact(k, v) { return "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>"; }
+
+  function renderDetail(p) {
     var n = neighbors(p);
     var demoPanel = "";
     if (p.homepage) {
@@ -193,19 +280,29 @@
         (p.demoTip ? "<p style='margin:.2rem 0 .5rem'><strong>Good first thing to try:</strong> " + esc(p.demoTip) + "</p>" : "") +
         '<p style="margin:.2rem 0"><a class="btn primary" href="' + esc(p.homepage) + '" target="_blank" rel="noopener">Open the live project ↗</a></p></div></div>';
     }
+    var engine = (p.tech || []).slice(0, 2).map(techHead).filter(Boolean).join(" + ") || "See tech panel";
+    var face = primaryOf(p) || p.category;
+    var stored = (p.fileCount != null ? p.fileCount + (p.fileCountCapped ? "+" : "") + " files" : "—") + " · " + fmtSize(p.sizeKb);
+
     $("detailBody").innerHTML =
-      '<div class="detailHero"><span class="detailEmoji">' + esc(p.emoji || CAT_ICON[p.category] || "🧭") + "</span>" +
-      "<div><h1>" + esc(p.plainTitle) + "</h1>" +
+      '<div class="detailHeroArt">' + art(p, "hero") + '<div class="shade"></div>' +
+      '<div class="detailHeroText"><span class="emojiBig">' + esc(iconOf(p)) + "</span><h1>" + esc(p.plainTitle) + "</h1>" +
       '<p class="repoName">GitHub repository: <code>' + esc(p.name) + "</code> · " + esc(p.category) + " · " + esc(p.scale) +
       (p.startHere ? " · ⭐ Start-here pick" : "") + "</p></div></div>" +
 
+      '<div class="archStrip" aria-label="How the parts fit together">' +
+        '<div class="archBox"><span class="k">You</span><span class="v">Open it &amp; use it</span></div><span class="archArrow">→</span>' +
+        '<div class="archBox"><span class="k">The face you see</span><span class="v">' + esc(face) + "</span></div><span class=\"archArrow\">→</span>" +
+        '<div class="archBox"><span class="k">The engine</span><span class="v">' + esc(engine) + "</span></div><span class=\"archArrow\">→</span>" +
+        '<div class="archBox"><span class="k">Stored inside</span><span class="v">' + esc(stored) + "</span></div></div>" +
+
       '<div class="detailGrid"><div>' +
-      '<section class="panel"><h2>💬 In one line</h2><p style="font-size:1.08rem"><strong>' + esc(p.oneLine) + "</strong></p>" +
+      '<section class="panel"><h2>💬 In one line</h2><p style="font-size:1.1rem"><strong>' + esc(p.oneLine) + "</strong></p>" +
       (p.desc ? '<p class="ownDesc"><strong>How Abhinav himself describes it:</strong> “' + esc(p.desc) + '”</p>' : "") +
       "</section>" +
       '<section class="panel"><h2>🙋 What you actually do with it</h2><p>' + esc(p.whatYouDo) + "</p></section>" +
-      '<section class="panel"><h2>⚙️ How it works, step by step</h2><ol class="steps">' +
-        (p.howItWorks || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol></section>" +
+      '<section class="panel"><h2>⚙️ How it works, step by step</h2><ol class="timeline">' +
+        (p.howItWorks || []).map(function (s, i) { return '<li><span class="node">' + (i + 1) + "</span>" + esc(s) + "</li>"; }).join("") + "</ol></section>" +
       '<section class="panel"><h2>🌟 Why this one is interesting</h2><p>' + esc(p.whyInteresting) + "</p></section>" +
       "</div><div>" +
       demoPanel +
@@ -215,7 +312,7 @@
           if (parts.length > 1) return "<li><b>" + esc(parts[0].trim()) + "</b> — " + esc(parts.slice(1).join("—").trim()) + "</li>";
           return "<li><b>" + esc(t) + "</b></li>";
         }).join("") + "</ul>" +
-      '<h2 style="margin-top:1rem">🎨 Languages inside</h2><div class="langBar">' + bar + '</div><p class="langLegend">' + legend + "</p></section>" +
+      '<h2 style="margin-top:1.1rem">🎨 Languages inside</h2>' + langDonut(p) + "</section>" +
       '<section class="panel"><h2>🗂️ Project facts</h2><dl class="facts">' +
         fact("Repository", p.name) +
         fact("Category", p.category) +
@@ -229,13 +326,11 @@
         (p.fork ? fact("Kind", "Fork (a copy of someone else's project, adapted)") : "") +
         (p.topics && p.topics.length ? fact("Tags he set", p.topics.join(", ")) : "") +
       "</dl>" +
-      '<p style="margin:.8rem 0 0"><a class="btn" href="' + esc(p.url) + '" target="_blank" rel="noopener">See the code on GitHub ↗</a></p></section>' +
+      '<p style="margin:.85rem 0 0"><a class="btn" href="' + esc(p.url) + '" target="_blank" rel="noopener">See the code on GitHub ↗</a></p></section>' +
       "</div></div>" +
-      '<section class="panel"><h2>🎓 Computer-science ideas hiding inside</h2><p style="color:var(--muted)">Real concepts this project uses — in plain words. <a href="#/glossary">See the full glossary ↓</a></p><ul class="concepts">' +
+      '<section class="panel"><h2>🎓 Computer-science ideas hiding inside</h2><p class="muted">Real concepts this project uses — in plain words. <a href="#/glossary">See the full glossary ↓</a></p><ul class="concepts">' +
         (p.concepts || []).map(function (c) { return "<li><strong>" + esc(c.term) + "</strong> — <span>" + esc(c.plain) + "</span></li>"; }).join("") +
       "</ul></section>";
-
-    function fact(k, v) { return "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>"; }
 
     $("prevNext").innerHTML =
       (n.prev ? '<a href="#/p/' + esc(n.prev.slug) + '"><span class="dir">← Previous (A–Z)</span>' + esc(n.prev.plainTitle) + " · " + esc(n.prev.name) + "</a>" : "<span></span>") +
@@ -262,7 +357,8 @@
   }
 
   /* ---------- wire up ---------- */
-  renderStats(); renderStart(); renderCatPills(); renderLangOptions(); renderGrid(); renderGlossary(); renderAZ();
+  renderStats(); renderMarquee(); renderStart(); renderCatPills(); renderLangOptions(); renderGrid(); renderGlossary(); renderAZ();
+  watchReveals(document);
   $("search").addEventListener("input", function (e) { state.q = e.target.value; renderGrid(); });
   $("langFilter").addEventListener("change", function (e) { state.lang = e.target.value; renderGrid(); });
   $("sortSel").addEventListener("change", function (e) { state.sort = e.target.value; renderGrid(); });

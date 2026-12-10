@@ -9,9 +9,10 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><span class="blob a"></span><span class="blob b"></span><span class="blob c"></span></div>
 
 <header class="topbar">
-  <a class="brand" href="#/">🧭 Inside Abhinav&rsquo;s Projects</a>
+  <a class="brand" href="#/"><span class="mark">🧭</span> Inside Abhinav&rsquo;s Projects</a>
   <nav class="topnav" aria-label="Site">
     <a href="#/">All 132 projects</a>
     <a href="#/start">Start here</a>
@@ -23,12 +24,12 @@
 <!-- ============ HOME VIEW ============ -->
 <main id="homeView">
   <section class="hero">
-    <p class="eyebrow">An investigation, in plain English</p>
-    <h1>132 projects. One friend.<br>Every single one, explained simply.</h1>
-    <p class="lede">Abhinav-Prabhakar (from Hyderabad, coding on GitHub since 2021) has <strong>132 public
+    <p class="eyebrow">✦ An investigation in plain English</p>
+    <h1>132 projects.<br>One friend.<br><span class="grad">Every one, decoded.</span></h1>
+    <p class="lede">Abhinav-Prabhakar (Hyderabad, coding on GitHub since 2021) has <strong>132 public
     repositories</strong> — complete apps, little games, AI experiments, terminal tools and tiny learning
-    exercises. This site opens every one of them up: first in everyday language anyone can follow,
-    then with the full technical details underneath for anyone who wants to learn how they were built.</p>
+    exercises. This site opens every one up: first in everyday language anyone can follow, then with the
+    full technical details underneath — exactly what he built each one with, and how it works.</p>
     <div class="heroStats" id="heroStats" aria-live="polite"></div>
     <div class="howToRead">
       <div class="howCard"><span class="howNum">1</span><div><strong>Start with the plain words.</strong><p>Each project gets a one-line summary and a &ldquo;what you actually do with it&rdquo; section. No jargon.</p></div></div>
@@ -36,6 +37,8 @@
       <div class="howCard"><span class="howNum">3</span><div><strong>Try the live demo.</strong><p>77 projects link to a working website. We checked every link on 10 Dec 2026 — the status is shown honestly.</p></div></div>
     </div>
   </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marqueeTrack" id="marqueeTrack"></div></div>
 
   <section class="section" id="startSection">
     <div class="sectionHead">
@@ -51,12 +54,12 @@
       <p>Read 132 projects and a few habits jump out. These are the kinds of projects he builds again and again.</p>
     </div>
     <div class="glossary">
-      <div class="glossItem"><dt>🏭 The &ldquo;Definitions&rdquo; factory — 10 sister sites</dt><dd>Anatomy, ECE, HVAC, Legal, Medical, NEC (electrical code), Nursing, Pharmacology, Plumbing and Software — ten sites built from one template: one subject&rsquo;s terms as one-line definitions you can flip through. A classic software lesson: <strong>build the machine once, then feed it different data</strong>.</dd></div>
-      <div class="glossItem"><dt>🚀 A 2026 explosion</dt><dd>90 of the 132 repos were created in 2026 alone; only 27 pre-date 2025. The early years (2021–22) are mostly C# learning exercises — a maths game, a phone book, trackers. From 2025 the centre of gravity shifts to TypeScript websites, AI tools and simulations.</dd></div>
-      <div class="glossItem"><dt>🤖 AI assistants that do chores — 7 MCP projects</dt><dd>Several repos are <em>MCP servers</em>: small helpers that let an AI assistant reach real tools — search a huge book archive, find hackathons, pair a chess engine with an AI, report typing scores — plus a scanner that audits such servers and a library (<code>Gap</code>) for building them.</dd></div>
-      <div class="glossItem"><dt>📚 Books &amp; languages, as websites</dt><dd>Six-volume Bengali and Spanish courses (A1→C2), a Kannada PDF library, a daily-classics reader (<code>Folio</code>), a competitive-programming book rebuilt interactively (<code>AnttiCP</code>) and a whole machine-learning encyclopaedia (<code>MLAtoms</code>) — static sites where the &ldquo;app&rdquo; is mostly well-organised content.</dd></div>
-      <div class="glossItem"><dt>🧰 Terminal tools, shipped like real products</dt><dd>His command-line tools (a vocabulary trainer, a WhatsApp scheduler, a Git helper…) are listed in three different &ldquo;app stores&rdquo; for geeks: <code>homebrew-tap</code> for Mac/Linux, <code>ScoopBucket</code> for Windows, and a fork of Microsoft&rsquo;s <code>winget-pkgs</code>.</dd></div>
-      <div class="glossItem"><dt>🎮 Simulations &amp; twins of the physical world</dt><dd>An AI learns to play DOOM, a café is run by competing AI managers, an oil well and a hydroponic greenhouse (<code>Vera</code>, on a real ESP8266 chip) exist as browser &ldquo;digital twins&rdquo; you can poke — computers pretending to be places, so experiments are safe and free.</dd></div>
+      <div class="glossItem"><dt>The &ldquo;Definitions&rdquo; factory — 10 sister sites</dt><dd>Anatomy, ECE, HVAC, Legal, Medical, NEC (electrical code), Nursing, Pharmacology, Plumbing and Software — ten sites built from one template: one subject&rsquo;s terms as one-line definitions you can flip through. A classic software lesson: <strong>build the machine once, then feed it different data</strong>.</dd></div>
+      <div class="glossItem"><dt>A 2026 explosion</dt><dd>90 of the 132 repos were created in 2026 alone; only 27 pre-date 2025. The early years (2021–22) are mostly C# learning exercises — a maths game, a phone book, trackers. From 2025 the centre of gravity shifts to TypeScript websites, AI tools and simulations.</dd></div>
+      <div class="glossItem"><dt>AI assistants that do chores — 7 MCP projects</dt><dd>Several repos are <em>MCP servers</em>: small helpers that let an AI assistant reach real tools — search a huge book archive, find hackathons, pair a chess engine with an AI, report typing scores — plus a scanner that audits such servers and a library (<code>Gap</code>) for building them.</dd></div>
+      <div class="glossItem"><dt>Books &amp; languages, as websites</dt><dd>Six-volume Bengali and Spanish courses (A1→C2), a Kannada PDF library, a daily-classics reader (<code>Folio</code>), a competitive-programming book rebuilt interactively (<code>AnttiCP</code>) and a whole machine-learning encyclopaedia (<code>MLAtoms</code>) — static sites where the &ldquo;app&rdquo; is mostly well-organised content.</dd></div>
+      <div class="glossItem"><dt>Terminal tools, shipped like real products</dt><dd>His command-line tools (a vocabulary trainer, a WhatsApp scheduler, a Git helper…) are listed in three different &ldquo;app stores&rdquo; for geeks: <code>homebrew-tap</code> for Mac/Linux, <code>ScoopBucket</code> for Windows, and a fork of Microsoft&rsquo;s <code>winget-pkgs</code>.</dd></div>
+      <div class="glossItem"><dt>Simulations &amp; twins of the physical world</dt><dd>An AI learns to play DOOM, a café is run by competing AI managers, an oil well and a hydroponic greenhouse (<code>Vera</code>, on a real ESP8266 chip) exist as browser &ldquo;digital twins&rdquo; you can poke — computers pretending to be places, so experiments are safe and free.</dd></div>
     </div>
   </section>
 
@@ -126,10 +129,11 @@
   <p><strong>How this site was made:</strong> for every one of the 132 public repositories we read the README (the
   project&rsquo;s own instruction manual), the full file list, the language breakdown, and key build files such as
   <code>package.json</code>, <code>pyproject.toml</code> and <code>Cargo.toml</code>. Tech listed on a project page is
-  only claimed when it appears in those files. Live-demo links were checked on 10 December 2026; &ldquo;responded&rdquo;
+  only claimed when it appears in those files. The gradient artwork on each card is decorative, generated from the
+  project&rsquo;s name and category. Live-demo links were checked on 10 December 2026; &ldquo;responded&rdquo;
   simply means the server answered — a demo can still change later, and a few may need a keyboard or a phone.</p>
   <p>Built for learning in the <a href="https://github.com/Science-wizard/Study" target="_blank" rel="noopener">Study</a>
-  repository · Source profiles: <a href="https://github.com/Abhinav-Prabhakar" target="_blank" rel="noopener">github.com/Abhinav-Prabhakar</a></p>
+  repository · Source profile: <a href="https://github.com/Abhinav-Prabhakar" target="_blank" rel="noopener">github.com/Abhinav-Prabhakar</a></p>
 </footer>
 
 <script src="data.js"></script>
