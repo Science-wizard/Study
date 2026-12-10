@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inside Abhinav's 132 Projects — a plain-English field guide</title>
 <meta name="description" content="Every public project by Abhinav-Prabhakar on GitHub, explained in simple language for non-tech readers — with the full tech details (languages, frameworks, tools) for learners.">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
 </head>
 <body>
@@ -99,9 +99,15 @@
   <section class="section" id="glossarySection">
     <div class="sectionHead">
       <h2>📖 Words, explained like a friend would</h2>
-      <p>Every technical word used on this site, in one plain sentence each. Bookmark this — project pages link back here.</p>
+      <p>Not one fixed list — this dictionary is built from the projects themselves: <strong>every tech word and concept used anywhere across all 132</strong>, each in one plain sentence, with the projects that use it. Search any word — try &ldquo;SQLite&rdquo;, &ldquo;MQTT&rdquo; or &ldquo;reinforcement learning&rdquo; — and tap a project name to jump to its screen. Every tech word on every project page links back here too.</p>
     </div>
+    <label class="searchBox glossSearch">
+      <span aria-hidden="true">🔎</span>
+      <input id="glossarySearch" type="search" placeholder="Search the dictionary — e.g. SQLite, MQTT, quiz, voltage…" aria-label="Search tech words">
+    </label>
+    <p class="resultCount" id="glossCount" aria-live="polite"></p>
     <div class="glossary" id="glossaryGrid"></div>
+    <p style="margin-top:1rem"><button type="button" id="glossShowAll" class="btn" hidden>Show all words in the dictionary</button></p>
   </section>
 
   <section class="section">
@@ -137,7 +143,7 @@
 </footer>
 
 <script src="data.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 <noscript><p style="padding:1rem;text-align:center">This guide needs JavaScript enabled to show the 132 project screens. The data is in <code>data.js</code>.</p></noscript>
 </body>
 </html>

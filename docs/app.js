@@ -89,7 +89,9 @@
   function demoOk(p) { return p.homepage && p.homepageStatus === 200; }
   function iconOf(p) { return p.emoji || CAT_ICON[p.category] || "🧭"; }
 
-  var state = { q: "", cat: "All", lang: "All", demoOnly: false, startOnly: false, sort: "az" };
+  var state = { q: "", cat: "All", lang: "All", demoOnly: false, startOnly: false, sort: "az", glossQ: "", glossAll: false };
+  var DICT = (window.DICT && window.DICT.length ? window.DICT : null) ||
+    GLOSSARY.map(function (g) { return { term: g.term, plain: g.plain, projects: [] }; });
   var $ = function (id) { return document.getElementById(id); };
 
   var revealIO = null;
@@ -232,10 +234,34 @@
   }
 
   function renderGlossary() {
-    $("glossaryGrid").innerHTML = GLOSSARY.map(function (g) {
-      return '<div class="glossItem reveal"><dt>' + esc(g.term) + "</dt><dd>" + esc(g.plain) + "</dd></div>";
-    }).join("");
-    watchReveals($("glossaryGrid"));
+    var q = state.glossQ.trim().toLowerCase();
+    var list = DICT.filter(function (g) {
+      return !q || (g.term + " " + g.plain).toLowerCase().indexOf(q) !== -1;
+    });
+    var CAP = q || state.glossAll ? 150 : 48;
+    var shown = list.slice(0, CAP);
+    $("glossaryGrid").innerHTML = shown.map(function (g) {
+      var chips = "";
+      if (g.projects && g.projects.length) {
+        var names = g.projects.map(function (s) { return bySlug[s] ? bySlug[s].name : s; }).sort();
+        var links = names.slice(0, 4).map(function (nm) {
+          var sl = g.projects.filter(function (s) { return bySlug[s] && bySlug[s].name === nm; })[0];
+          return '<a class="glossProj" href="#/p/' + esc(sl) + '">' + esc(nm) + "</a>";
+        }).join("");
+        chips = '<span class="glossProjWrap">' + links +
+          (names.length > 4 ? '<span class="glossProj more">+' + (names.length - 4) + " more</span>" : "") + "</span>";
+      }
+      return '<div class="glossItem"><dt>' + esc(g.term) + "</dt><dd>" + esc(g.plain) + "</dd>" + chips + "</div>";
+    }).join("") ||
+      '<p class="muted">No word matches that search yet — try “SQLite”, “MQTT” or “reinforcement”.</p>';
+    var countEl = $("glossCount");
+    if (countEl) {
+      countEl.textContent = "Showing " + shown.length + " of " + list.length + " words" +
+        (q ? ' matching "' + state.glossQ.trim() + '"' : "") +
+        " · dictionary built from all 132 projects (" + DICT.length + " words total).";
+    }
+    var btn = $("glossShowAll");
+    if (btn) btn.hidden = !(!q && !state.glossAll && list.length > CAP);
   }
 
   function renderAZ() {
@@ -321,8 +347,10 @@
       '<section class="panel"><h2>🧰 Under the hood — the tech he used</h2><ul class="techList">' +
         (p.tech || []).map(function (t) {
           var parts = String(t).split("—");
-          if (parts.length > 1) return "<li><b>" + esc(parts[0].trim()) + "</b> — " + esc(parts.slice(1).join("—").trim()) + "</li>";
-          return "<li><b>" + esc(t) + "</b></li>";
+          var head = parts.length > 1 ? parts[0].trim() : String(t);
+          var link = '<b><a class="termLink" href="#/glossary?q=' + encodeURIComponent(head) + '">' + esc(head) + "</a></b>";
+          if (parts.length > 1) return "<li>" + link + " — " + esc(parts.slice(1).join("—").trim()) + "</li>";
+          return "<li>" + link + "</li>";
         }).join("") + "</ul>" +
       '<h2 style="margin-top:1.1rem">🎨 Languages inside</h2>' + langDonut(p) + "</section>" +
       '<section class="panel"><h2>🗂️ Project facts</h2><dl class="facts">' +
@@ -340,8 +368,8 @@
       "</dl>" +
       '<p style="margin:.85rem 0 0"><a class="btn" href="' + esc(p.url) + '" target="_blank" rel="noopener">See the code on GitHub ↗</a></p></section>' +
       "</div></div>" +
-      '<section class="panel"><h2>🎓 Computer-science ideas hiding inside</h2><p class="muted">Real concepts this project uses — in plain words. <a href="#/glossary">See the full glossary ↓</a></p><ul class="concepts">' +
-        (p.concepts || []).map(function (c) { return "<li><strong>" + esc(c.term) + "</strong> — <span>" + esc(c.plain) + "</span></li>"; }).join("") +
+      '<section class="panel"><h2>📖 Tech words in this project, explained simply</h2><p class="muted">The computer-science ideas inside <em>this</em> project — its own vocabulary, not a generic list. Tap any word to find its dictionary entry and every other project that uses it. <a href="#/glossary">Open the full dictionary ↓</a></p><ul class="concepts">' +
+        (p.concepts || []).map(function (c) { return '<li><strong><a class="termLink" href="#/glossary?q=' + encodeURIComponent(c.term) + '">' + esc(c.term) + "</a></strong> — <span>" + esc(c.plain) + "</span></li>"; }).join("") +
       "</ul></section>";
 
     $("prevNext").innerHTML =
@@ -365,7 +393,16 @@
     $("homeView").hidden = false;
     document.title = "Inside Abhinav's 132 Projects — a plain-English field guide";
     if (h === "#/start") setTimeout(function () { $("startSection").scrollIntoView({ behavior: "smooth" }); }, 30);
-    if (h === "#/glossary") setTimeout(function () { $("glossarySection").scrollIntoView({ behavior: "smooth" }); }, 30);
+    var gm = h.match(/^#\/glossary(?:\?q=(.*))?$/);
+    if (gm) {
+      var gq = gm[1] ? decodeURIComponent(gm[1]) : "";
+      if (gq !== state.glossQ) {
+        state.glossQ = gq; state.glossAll = false;
+        var gi = $("glossarySearch"); if (gi) gi.value = gq;
+        renderGlossary();
+      }
+      setTimeout(function () { $("glossarySection").scrollIntoView({ behavior: "smooth" }); }, 30);
+    }
   }
 
   /* ---------- wire up ---------- */
@@ -376,8 +413,14 @@
   $("sortSel").addEventListener("change", function (e) { state.sort = e.target.value; renderGrid(); });
   $("demoOnly").addEventListener("change", function (e) { state.demoOnly = e.target.checked; renderGrid(); });
   $("startOnly").addEventListener("change", function (e) { state.startOnly = e.target.checked; renderGrid(); });
+  var glossInput = $("glossarySearch");
+  if (glossInput) glossInput.addEventListener("input", function (e) {
+    state.glossQ = e.target.value; state.glossAll = false; renderGlossary();
+  });
+  var glossBtn = $("glossShowAll");
+  if (glossBtn) glossBtn.addEventListener("click", function () { state.glossAll = true; renderGlossary(); });
   $("clearFilters").addEventListener("click", function () {
-    state = { q: "", cat: "All", lang: "All", demoOnly: false, startOnly: false, sort: "az" };
+    state = { q: "", cat: "All", lang: "All", demoOnly: false, startOnly: false, sort: "az", glossQ: state.glossQ || "", glossAll: false };
     $("search").value = ""; $("demoOnly").checked = false; $("startOnly").checked = false; $("sortSel").value = "az";
     renderCatPills(); renderLangOptions(); renderGrid();
   });
