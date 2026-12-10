@@ -313,7 +313,9 @@
       '<section class="panel"><h2>🙋 What you actually do with it</h2><p>' + esc(p.whatYouDo) + "</p></section>" +
       '<section class="panel"><h2>⚙️ How it works, step by step</h2><ol class="timeline">' +
         (p.howItWorks || []).map(function (s, i) { return '<li><span class="node">' + (i + 1) + "</span>" + esc(s) + "</li>"; }).join("") + "</ol></section>" +
+      (p.connects ? '<section class="panel"><h2>🔗 How the pieces connect to bring it alive</h2><p>' + esc(p.connects) + "</p></section>" : "") +
       '<section class="panel"><h2>🌟 Why this one is interesting</h2><p>' + esc(p.whyInteresting) + "</p></section>" +
+      (p.impact ? '<section class="panel"><h2>🌍 Who it helps — and why it matters</h2><p>' + esc(p.impact) + "</p></section>" : "") +
       "</div><div>" +
       demoPanel +
       '<section class="panel"><h2>🧰 Under the hood — the tech he used</h2><ul class="techList">' +
